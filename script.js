@@ -1443,3 +1443,42 @@ function animate(now) {
 
 // And so it begins
 requestAnimationFrame(animate);
+
+// Pass a little wish on to someone else
+const shareButton = document.getElementById("share");
+const postcardLink = "https://eedzun-goh.github.io/happy-new-year-folks/";
+
+shareButton.addEventListener("click", async function() {
+
+    // Open the sharing menu if the browser supports it
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "Happy New Year, Folks.",
+                text: "A little wish for the coming year.",
+                url: postcardLink
+            });
+
+            return;
+
+        } catch (error) {
+            if (error.name === "AbortError") {
+                return;
+            }
+        }
+    }
+
+    // Otherwise, copy the link
+    try {
+        await navigator.clipboard.writeText(postcardLink);
+
+        shareButton.textContent = "Link copied!";
+
+        setTimeout(function() {
+            shareButton.textContent = "Pass it on";
+        }, 2000);
+
+    } catch (error) {
+        window.prompt("Copy the link & pass it on:", postcardLink);
+    }
+});
